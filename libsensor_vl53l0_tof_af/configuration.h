@@ -31,7 +31,7 @@ __BEGIN_DECLS
 #define SENSOR_PROXIMITY_DATANAME		"STM VL53L0 proximity sensor"
 //#define PROXIMITY_ENABLE_FILENAME		"/sys/kernel/range/enable_ps_sensor"
 //#define PROXIMITY_SET_DELAY_FILENAME	"/sys/kernel/range/set_delay_ms"
-#define PROXIMITY_MAX_RANGE				819
+#define PROXIMITY_MAX_RANGE				1200
 #define PROXIMITY_POWER_CONSUMPTION		18
 #define PROXIMITY_MIN_DELAY				30000 //in microseconds
 #define PROXIMITY_FIFO_RESERVED_COUNT	0
