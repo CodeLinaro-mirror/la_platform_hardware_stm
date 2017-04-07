@@ -65,22 +65,24 @@
 
 /* The SENSORS Module */
 static const struct sensor_t sSensorList[] = {
-        { 	SENSOR_PROXIMITY_LABEL,
-          	"STMicroelectronics",
-          	1, 
-			SENSORS_PROXIMITY_HANDLE,
-	  		SENSOR_TYPE_TIME_OF_FLIGHT, 
-			PROXIMITY_MAX_RANGE, 
-			1, 
-			PROXIMITY_POWER_CONSUMPTION, 
-			PROXIMITY_MIN_DELAY,
-			PROXIMITY_FIFO_RESERVED_COUNT,
-			PROXIMITY_FIFO_MAX_COUNT,
-			NULL,
-			NULL,
-			0,
-			0,
-			{ } },
+  {
+    SENSOR_PROXIMITY_LABEL,
+    "STMicroelectronics",
+    1,
+    SENSORS_PROXIMITY_HANDLE,
+    SENSOR_TYPE_TIME_OF_FLIGHT,
+    PROXIMITY_MAX_RANGE,
+    1,
+    PROXIMITY_POWER_CONSUMPTION,
+    PROXIMITY_MIN_DELAY,
+    PROXIMITY_FIFO_RESERVED_COUNT,
+    PROXIMITY_FIFO_MAX_COUNT,
+    "android.sensor.time_of_flight",
+    NULL,
+    0,
+    0,
+    { }
+  },
 };
 
 
