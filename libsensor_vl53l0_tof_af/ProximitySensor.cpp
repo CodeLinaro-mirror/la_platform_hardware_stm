@@ -191,8 +191,8 @@ again:
     LOGV("ProximitySensor::readEvents: At readEvent loop, probably was able to read at least one event successfully");
     while (count && mInputReader.readEvent(&event)) {
         int type = event->type;
-		LOGE("event type:0x%x, code:0x%x, value:%u\n",
-			event->type, event->code, event->value);
+	LOGV("event type:0x%x, code:0x%x, value:%u\n",
+	event->type, event->code, event->value);
 
         if (type == EV_ABS) {
 
@@ -255,7 +255,7 @@ again:
 					mPendingEvent.data[2] = event->value;
 				else if (event->code == ABS_HAT1Y) {
 					errorcode = event->value;
-	        	}
+	      }
 
 				#if 1  /* New CODE : Indexes 3,4,5 are updated in the section below */
 			    else if (event->code == ABS_HAT2X)
@@ -288,7 +288,7 @@ again:
 				continue; //Do not send this event to application
 			}
 #ifndef ORIGINAL_HAL
-LOGE("errorcode: %f,dmax: %f\n", errorcode, dmax);
+LOGV("errorcode: %f,dmax: %f\n", errorcode, dmax);
 			if (errorcode == 0) {
 				mPendingEvent.data[3] = 1;
 				mPendingEvent.data[4] = 0;
