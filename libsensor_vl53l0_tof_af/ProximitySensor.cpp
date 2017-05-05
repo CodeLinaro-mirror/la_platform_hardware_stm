@@ -195,26 +195,22 @@ again:
 	event->type, event->code, event->value);
 
         if (type == EV_ABS) {
-
-			
 			if (event->code == ABS_GAS) { //Flush Complete event
-			
 				mPendingEvent.version = META_DATA_VERSION;
 				mPendingEvent.sensor = ID_P;
 				mPendingEvent.type = SENSOR_TYPE_META_DATA;
 				mPendingEvent.meta_data.what = META_DATA_FLUSH_COMPLETE;
+				mPendingEvent.meta_data.sensor = ID_P;
 				LOGE("Send META_DATA_FLUSH_COMPLETE event\n");
-				
 			} else {
-				if (mPendingEvent.type != SENSOR_TYPE_TIME_OF_FLIGHT) { 
+				if (mPendingEvent.type != SENSOR_TYPE_TIME_OF_FLIGHT) {
 					//Revert back to normal Event from a Meta Event
 					//Update the mPendingEvent data structure for normal event
 					mPendingEvent.version = sizeof(sensors_event_t);
 		    		mPendingEvent.sensor = ID_P;
 		    		mPendingEvent.type = SENSOR_TYPE_TIME_OF_FLIGHT;
 		    		memset(mPendingEvent.data, 0, sizeof(mPendingEvent.data));
-		    		
-				} 
+				}
 
 	            if (event->code == EVENT_TYPE_PROXIMITY) {
 	               if (event->value != -1) {
@@ -226,7 +222,7 @@ again:
 #endif
 			    		//LOGE("%s: p sensor data (%d)",__func__,event->value);
 	                }
-	            } 
+	            }
 #ifdef ORIGINAL_HAL
 			    else if (event->code == ABS_HAT0X)
 					mPendingEvent.data[1] = event->value;
@@ -304,7 +300,7 @@ LOGV("errorcode: %f,dmax: %f\n", errorcode, dmax);
 			}
 			mPendingEvent.data[11] = errorcode;
 #endif
-            mPendingEvent.timestamp = timevalToNano(event->time);
+            mPendingEvent.timestamp = getTimestamp();
             if (mEnabled) {
                 *data++ = mPendingEvent;
                 numEventReceived++;
@@ -319,11 +315,11 @@ LOGV("errorcode: %f,dmax: %f\n", errorcode, dmax);
         mInputReader.next();
     }
 #if 0
-    LOGE("HAL: distance: %f cm tv_sec: %f tv_usec: %f " 
-      "distance: %fmm error_code: %x signalRate_mcps: %f " 
-      "rtnAmbRate(kcps): %f rtnConvTime: %f dmax_sq: %f", 
-      mPendingEvent.data[0], mPendingEvent.data[1], mPendingEvent.data[2], mPendingEvent.data[3], 
-      mPendingEvent.data[4], mPendingEvent.data[5], mPendingEvent.data[6],mPendingEvent.data[7], 
+    LOGE("HAL: distance: %f cm tv_sec: %f tv_usec: %f "
+      "distance: %fmm error_code: %x signalRate_mcps: %f "
+      "rtnAmbRate(kcps): %f rtnConvTime: %f dmax_sq: %f",
+      mPendingEvent.data[0], mPendingEvent.data[1], mPendingEvent.data[2], mPendingEvent.data[3],
+      mPendingEvent.data[4], mPendingEvent.data[5], mPendingEvent.data[6],mPendingEvent.data[7],
       mPendingEvent.data[8]);
 #endif
 
