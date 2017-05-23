@@ -191,30 +191,26 @@ again:
     LOGV("ProximitySensor::readEvents: At readEvent loop, probably was able to read at least one event successfully");
     while (count && mInputReader.readEvent(&event)) {
         int type = event->type;
-		LOGE("event type:0x%x, code:0x%x, value:%u\n",
-			event->type, event->code, event->value);
+	LOGV("event type:0x%x, code:0x%x, value:%u\n",
+	event->type, event->code, event->value);
 
         if (type == EV_ABS) {
-
-			
 			if (event->code == ABS_GAS) { //Flush Complete event
-			
 				mPendingEvent.version = META_DATA_VERSION;
 				mPendingEvent.sensor = ID_P;
 				mPendingEvent.type = SENSOR_TYPE_META_DATA;
 				mPendingEvent.meta_data.what = META_DATA_FLUSH_COMPLETE;
+				mPendingEvent.meta_data.sensor = ID_P;
 				LOGE("Send META_DATA_FLUSH_COMPLETE event\n");
-				
 			} else {
-				if (mPendingEvent.type != SENSOR_TYPE_TIME_OF_FLIGHT) { 
+				if (mPendingEvent.type != SENSOR_TYPE_TIME_OF_FLIGHT) {
 					//Revert back to normal Event from a Meta Event
 					//Update the mPendingEvent data structure for normal event
 					mPendingEvent.version = sizeof(sensors_event_t);
 		    		mPendingEvent.sensor = ID_P;
 		    		mPendingEvent.type = SENSOR_TYPE_TIME_OF_FLIGHT;
 		    		memset(mPendingEvent.data, 0, sizeof(mPendingEvent.data));
-		    		
-				} 
+				}
 
 	            if (event->code == EVENT_TYPE_PROXIMITY) {
 	               if (event->value != -1) {
@@ -226,7 +222,7 @@ again:
 #endif
 			    		//LOGE("%s: p sensor data (%d)",__func__,event->value);
 	                }
-	            } 
+	            }
 #ifdef ORIGINAL_HAL
 			    else if (event->code == ABS_HAT0X)
 					mPendingEvent.data[1] = event->value;
@@ -255,7 +251,7 @@ again:
 					mPendingEvent.data[2] = event->value;
 				else if (event->code == ABS_HAT1Y) {
 					errorcode = event->value;
-	        	}
+	      }
 
 				#if 1  /* New CODE : Indexes 3,4,5 are updated in the section below */
 			    else if (event->code == ABS_HAT2X)
@@ -288,7 +284,7 @@ again:
 				continue; //Do not send this event to application
 			}
 #ifndef ORIGINAL_HAL
-LOGE("errorcode: %f,dmax: %f\n", errorcode, dmax);
+LOGV("errorcode: %f,dmax: %f\n", errorcode, dmax);
 			if (errorcode == 0) {
 				mPendingEvent.data[3] = 1;
 				mPendingEvent.data[4] = 0;
@@ -304,7 +300,7 @@ LOGE("errorcode: %f,dmax: %f\n", errorcode, dmax);
 			}
 			mPendingEvent.data[11] = errorcode;
 #endif
-            mPendingEvent.timestamp = timevalToNano(event->time);
+            mPendingEvent.timestamp = getTimestamp();
             if (mEnabled) {
                 *data++ = mPendingEvent;
                 numEventReceived++;
@@ -319,11 +315,11 @@ LOGE("errorcode: %f,dmax: %f\n", errorcode, dmax);
         mInputReader.next();
     }
 #if 0
-    LOGE("HAL: distance: %f cm tv_sec: %f tv_usec: %f " 
-      "distance: %fmm error_code: %x signalRate_mcps: %f " 
-      "rtnAmbRate(kcps): %f rtnConvTime: %f dmax_sq: %f", 
-      mPendingEvent.data[0], mPendingEvent.data[1], mPendingEvent.data[2], mPendingEvent.data[3], 
-      mPendingEvent.data[4], mPendingEvent.data[5], mPendingEvent.data[6],mPendingEvent.data[7], 
+    LOGE("HAL: distance: %f cm tv_sec: %f tv_usec: %f "
+      "distance: %fmm error_code: %x signalRate_mcps: %f "
+      "rtnAmbRate(kcps): %f rtnConvTime: %f dmax_sq: %f",
+      mPendingEvent.data[0], mPendingEvent.data[1], mPendingEvent.data[2], mPendingEvent.data[3],
+      mPendingEvent.data[4], mPendingEvent.data[5], mPendingEvent.data[6],mPendingEvent.data[7],
       mPendingEvent.data[8]);
 #endif
 
