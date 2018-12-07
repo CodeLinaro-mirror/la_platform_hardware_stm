@@ -127,7 +127,7 @@ int ProximitySensor::batch(int handle, int flags, int64_t period_ns, int64_t tim
 		//fd = open(PROXIMITY_SET_DELAY_FILENAME, O_RDWR);
         if (fd >= 0) {
 		   	char buf[80];
-			sprintf(buf,"%lld", period_ns / 1000000);
+			sprintf(buf,"%lld", (long long int)period_ns / 1000000);
             err = write(fd, buf, strlen(buf)+1);
             close(fd);
 	    	//Added for debug
@@ -149,7 +149,7 @@ int ProximitySensor::setDelay(int32_t handle, int64_t delay_ns)
     fd = open(input_sysfs_path, O_RDWR);
     if (fd >= 0) {
         char buf[80];
-        sprintf(buf, "%lld", delay_ns / 1000000);
+        sprintf(buf, "%lld", (long long int)delay_ns / 1000000);
         write(fd, buf, strlen(buf)+1);
         close(fd);
 		//Added for debug
@@ -177,7 +177,7 @@ int ProximitySensor::readEvents(sensors_event_t* data, int count)
 
     ssize_t n = mInputReader.fill(data_fd);
     if (n < 0){
-        LOGE("ProximitySensor::readEvents: Did not successfully read an event, error: %d", n);
+        LOGE("ProximitySensor::readEvents: Did not successfully read an event, error: %zd", n);
         return n;
     }
 

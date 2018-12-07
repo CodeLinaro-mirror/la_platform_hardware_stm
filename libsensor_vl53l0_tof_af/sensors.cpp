@@ -147,22 +147,22 @@ static int sensors__get_sensors_list(struct sensors_module_t* module,
 }
 
 static struct hw_module_methods_t sensors_module_methods = {
-        open: open_sensors
+        .open = open_sensors
 };
 
 struct sensors_module_t HAL_MODULE_INFO_SYM = {
-        common: {
-                tag: HARDWARE_MODULE_TAG,
-                version_major: 1,
-                version_minor: 0,
-                id: SENSORS_HARDWARE_MODULE_ID,
-                name: "STMicroelectronics VL53L0 sensor module",
-                author: "STMicroelectronics Inc.",
-                methods: &sensors_module_methods,
-				dso: NULL,
-				reserved: {0}
+        .common = {
+                .tag = HARDWARE_MODULE_TAG,
+                .version_major = 1,
+                .version_minor = 0,
+                .id = SENSORS_HARDWARE_MODULE_ID,
+                .name = "STMicroelectronics VL53L0 sensor module",
+                .author = "STMicroelectronics Inc.",
+                .methods = &sensors_module_methods,
+				.dso = NULL,
+				.reserved = {0}
         },
-        get_sensors_list: sensors__get_sensors_list,
+        .get_sensors_list = sensors__get_sensors_list,
 };
 
 struct sensors_poll_context_t {
@@ -364,12 +364,12 @@ static int poll__poll(struct sensors_poll_device_t *dev,
     return ctx->pollEvents(data, count);
 }
 
-static int poll__query(struct sensors_poll_device_1 *dev,
+/*static int poll__query(struct sensors_poll_device_1 *dev,
                       int what, int *value)
 {
     sensors_poll_context_t *ctx = (sensors_poll_context_t *)dev;
     return ctx->query(what, value);
-}
+}*/
 
 static int poll__batch(struct sensors_poll_device_1 *dev,
                       int handle, int flags, int64_t period_ns, int64_t timeout)
