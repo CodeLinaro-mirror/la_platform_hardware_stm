@@ -32,6 +32,8 @@ LOCAL_C_INCLUDES:= \
 LOCAL_MODULE_TAGS := optional
 
 LOCAL_CFLAGS := -DLOG_TAG=\"Sensors\"
+LOCAL_CFLAGS += -Wno-unused-parameter -Wno-unused-private-field
+
 LOCAL_SRC_FILES :=                        \
                 sensors.cpp               \
                 SensorBase.cpp            \
